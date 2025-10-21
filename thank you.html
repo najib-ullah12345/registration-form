@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link rel="stylesheet" href="thankyou.css">
+</head>
+<body>
+    <div class="thank-you-container">
+        <h2>Thank You!</h2>
+        <p><strong>Name:</strong> <span id="name"></span></p>
+        <p><strong>Phone:</strong> <span id="phone"></span></p>
+        <p><strong>Email:</strong> <span id="email"></span></p>
+        <p><strong>Service Type:</strong> <span id="serviceType"></span></p>
+        <p><strong>Form Submitted From:</strong> <span id="url"></span></p>
+        <p><strong>User Agent:</strong> <span id="userAgent"></span></p>
+    </div>
+
+    <script>
+        function getQueryParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const queryArray = queryString.split('&');
+            queryArray.forEach(function(param) {
+                const [key, value] = param.split('=');
+                params[decodeURIComponent(key)] = decodeURIComponent(value);
+            });
+            return params;
+        }
+
+        window.onload = function() {
+            const params = getQueryParams();
+
+            document.getElementById('name').innerText = params.name;
+            document.getElementById('phone').innerText = params.phone;
+            document.getElementById('email').innerText = params.email;
+            document.getElementById('serviceType').innerText = params.serviceType;
+            document.getElementById('url').innerText = params.url;
+            document.getElementById('userAgent').innerText = params.userAgent;
+        }
+    </script>
+</body>
+</html>
